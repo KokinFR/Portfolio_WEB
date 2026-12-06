@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- Prévia descartável da direção aprovada: páginas públicas e administração simulada. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Francisco Rafael — Protótipo por capítulos</title>
+  <link rel="stylesheet" href="prototipo-capitulos.css">
+  <script src="prototipo-capitulos.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="prototype">
+    <div class="shell prototype-row">
+      <span><span class="signal"></span> Protótipo visual</span>
+      <a id="view-switch" href="#admin">Ver painel de temporadas <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <header class="header" id="public-header">
+    <div class="shell header-row">
+      <a class="logo" href="#inicio" aria-label="Francisco Rafael, início">FR<span>.</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#capitulos">Capítulos</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="header-github" href="https://github.com/KokinFR">GitHub ↗</a>
+    </div>
+  </header>
+  <div class="progress" id="progress">
+    <div class="shell progress-row">
+      <span>Exploração</span>
+      <progress id="discovery" value="0" max="5" aria-label="Capítulos visitados"></progress>
+      <span id="progress-count" aria-live="polite">0 de 5</span>
+      <button type="button" class="text-button" id="achievement-button">Conquistas</button>
+    </div>
+  </div>
+  <div class="preview-banner" id="preview-banner" hidden>
+    <div class="shell preview-row">
+      <span id="preview-label"></span>
+      <a href="#admin">Voltar ao painel ↗</a>
+    </div>
+  </div>
+  <main id="conteudo" tabindex="-1"></main>
+  <footer class="shell footer" id="public-footer">
+    <a class="logo" href="#inicio" aria-label="Francisco Rafael, início">FR<span>.</span></a>
+    <span>Francisco Rafael Batista Vieira</span>
+    <button type="button" class="text-button" id="settings-button">Preferências de navegação</button>
+  </footer>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form method="dialog" class="dialog-inner">
+      <div class="dialog-heading"><h2 id="settings-title">Preferências</h2><button class="close" aria-label="Fechar preferências">×</button></div>
+      <label class="check"><input id="allow-progress" type="checkbox" checked> Progresso e conquistas</label>
+      <label class="check"><input id="allow-effects" type="checkbox" checked> Efeitos visuais</label>
+      <label class="check"><input id="allow-sound" type="checkbox" checked> Apresentador disponível</label>
+      <p class="muted">Suas escolhas valem durante esta prévia.</p>
+    </form>
+  </dialog>
+  <dialog id="achievements-dialog" aria-labelledby="achievements-title">
+    <form method="dialog" class="dialog-inner">
+      <div class="dialog-heading"><h2 id="achievements-title">Conquistas</h2><button class="close" aria-label="Fechar conquistas">×</button></div>
+      <p class="muted">Marcos da sua visita ao portfólio.</p>
+      <ul class="achievement-list" id="achievement-list"></ul>
+    </form>
+  </dialog>
+  <dialog id="voice-dialog" aria-labelledby="voice-title">
+    <div class="dialog-inner">
+      <form method="dialog" class="dialog-heading"><h2 id="voice-title">Apresentador</h2><button class="close" aria-label="Fechar apresentador">×</button></form>
+      <p class="muted">Prévia dos controles, sem reprodução de áudio.</p>
+      <p class="voice-status" id="voice-status" role="status"></p>
+      <div class="actions voice-actions">
+        <button type="button" class="button primary" id="voice-play">Iniciar</button>
+        <button type="button" class="button secondary" id="voice-stop">Encerrar</button>
+      </div>
+      <div class="voice-fields">
+        <label>Volume <input type="range" min="0" max="100" value="70"></label>
+        <label>Voz <select><option>Português brasileiro · padrão</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" id="context-voice"> Narração ao explorar capítulos</label>
+      <details open><summary>Transcrição</summary><p id="transcript" class="muted"></p></details>
+    </div>
+  </dialog>
+</body>
+</html>
