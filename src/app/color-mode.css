@@ -1,0 +1,155 @@
+.portfolio {
+  min-height: 100svh;
+  background-color: var(--bg);
+  color: var(--ink);
+  --panel-shadow: #03081238;
+  --footer-panel: #101923;
+  --mode-control-bg: #172333;
+  --nav-hover: #ffffff12;
+  --cover-background: #101b30;
+  --cover-highlight: #25416c;
+  --cover-alternative: #453667;
+  --cover-ink: #d8e5ff;
+  --decoration-ink: #e9f2fa;
+}
+
+@supports (color: light-dark(white, black)) {
+  html:has(.portfolio) { color-scheme: light dark; }
+  html[data-color-mode="light"]:has(.portfolio) { color-scheme: light; }
+  html[data-color-mode="dark"]:has(.portfolio) { color-scheme: dark; }
+  html:has(.portfolio) body { background-color: light-dark(#e8edf4, #0d121a); }
+
+  .portfolio {
+    --bg: light-dark(#e8edf4, #0d121a);
+    --ink: light-dark(#162237, #f1f3f7);
+    --muted: light-dark(#4e5e75, #a7b5c9);
+    --blue: light-dark(#2a4b8c, #abc7ff);
+    --line: light-dark(#ced7e5, #293645);
+    --navigation-accent: light-dark(#274b90, #b8ceff);
+    --navigation-ink: light-dark(#fff, #0d1725);
+    --hero-panel: light-dark(#f2f5f9, #141e2b);
+    --masthead-surface: light-dark(#edf1f7, #0d121a);
+    --season-border: light-dark(#b8c7dd, #3b4e70);
+    --season-glow: light-dark(#d6e5fc, #223a61);
+    --panel-shadow: light-dark(#2e45651e, #03081238);
+    --footer-panel: light-dark(#dce5f0, #101923);
+    --mode-control-bg: light-dark(#e8effb, #172333);
+    --nav-hover: light-dark(#e4ecf9, #ffffff12);
+    --cover-background: light-dark(#e6eefb, #101b30);
+    --cover-highlight: light-dark(#becff3, #25416c);
+    --cover-alternative: light-dark(#dbccec, #453667);
+    --cover-ink: light-dark(#253f72, #d8e5ff);
+    --decoration-ink: light-dark(#506c88, #e9f2fa);
+  }
+
+  .portfolio[data-theme="christmas"] {
+    --season-accent: light-dark(#714918, #ffe0a6);
+    --season-border: light-dark(#b7c5b6, #66775f);
+    --season-glow: light-dark(#cce7d6, #24483d);
+    --season-surface: light-dark(#e6f1e7, #152620);
+    --season-deep: light-dark(#f6faf5, #0f1c19);
+    --season-sky: light-dark(#d5eee1, #1b392f);
+    --season-horizon: light-dark(#f6e2e6, #2b1c25);
+  }
+  .portfolio[data-theme="new-year"] {
+    --season-accent: light-dark(#725016, #ffe39f);
+    --season-border: light-dark(#cbbfa5, #776851);
+    --season-glow: light-dark(#e7dcf1, #413a49);
+    --season-surface: light-dark(#f1eaf8, #252237);
+    --season-deep: light-dark(#fbf8fd, #191a2b);
+    --season-sky: light-dark(#e5ddf5, #35324c);
+    --season-horizon: light-dark(#f8edd4, #342a21);
+  }
+  .portfolio[data-theme="halloween"] {
+    --season-accent: light-dark(#7b421e, #ffcfac);
+    --season-border: light-dark(#d1b9c9, #79586e);
+    --season-glow: light-dark(#eed8e9, #4d2d49);
+    --season-surface: light-dark(#f3eaf3, #2b2034);
+    --season-deep: light-dark(#fcf8fc, #20182e);
+    --season-sky: light-dark(#ebddf1, #382442);
+    --season-horizon: light-dark(#f9e5d3, #352421);
+  }
+  .portfolio[data-theme="carnival"] {
+    --season-accent: light-dark(#733660, #fbc9ec);
+    --season-border: light-dark(#cbb6d7, #815d87);
+    --season-glow: light-dark(#e6d7f5, #4a325a);
+    --season-surface: light-dark(#f1e9fa, #28243d);
+    --season-deep: light-dark(#fbf8fd, #181c2d);
+    --season-sky: light-dark(#ede2f7, #36264d);
+    --season-horizon: light-dark(#d7eee9, #203745);
+  }
+  .portfolio[data-theme="technology"] {
+    --season-accent: light-dark(#205661, #acf5eb);
+    --season-border: light-dark(#afcad0, #47737c);
+    --season-glow: light-dark(#d2eaed, #1c4753);
+    --season-surface: light-dark(#e6f2f5, #152b37);
+    --season-deep: light-dark(#f7fbfd, #111e29);
+    --season-sky: light-dark(#d4edf1, #1a3d4b);
+    --season-horizon: light-dark(#e2e9fa, #252d48);
+  }
+  .portfolio:not([data-theme="default"]) { --footer-panel: var(--season-surface); }
+
+  .portfolio .preview-strip {
+    background: light-dark(#f7ead0, #322b20);
+    color: light-dark(#563812, #f4d5a1);
+  }
+}
+
+.portfolio .intro,
+.portfolio .portfolio-nav,
+.portfolio .facts span { color: var(--muted); }
+
+.portfolio .portfolio-nav a:not([aria-current]):hover {
+  background-color: var(--nav-hover);
+  color: var(--ink);
+}
+.portfolio .skip-link {
+  background-color: var(--navigation-accent);
+  color: var(--navigation-ink);
+}
+.portfolio .progress-indicator progress { accent-color: var(--navigation-accent); }
+.portfolio .hero-portrait,
+.portfolio .chapter-links a,
+.portfolio .contact-panel { box-shadow: 0 12px 35px var(--panel-shadow); }
+.portfolio .showcase-content small { color: var(--muted); }
+.portfolio .empty,
+.portfolio .showcase-card { background-color: var(--hero-panel); }
+.portfolio .empty > a { color: var(--navigation-accent); }
+.portfolio .technology-tags li { border-color: var(--season-border); color: var(--ink); }
+.portfolio .showcase-cover {
+  background: radial-gradient(ellipse at 30% 0%, var(--cover-highlight), var(--cover-background) 70%);
+}
+.portfolio[data-theme="default"] .showcase-card[data-cover-style="1"] .showcase-cover {
+  background: radial-gradient(ellipse at 73% 0%, var(--season-glow), var(--cover-background) 72%);
+}
+.portfolio[data-theme="default"] .showcase-card[data-cover-style="2"] .showcase-cover {
+  background: radial-gradient(ellipse at 24% 20%, var(--cover-alternative), var(--cover-background) 74%);
+}
+.portfolio .showcase-cover-placeholder span { color: var(--cover-ink); }
+.portfolio[data-theme="christmas"] .season-atmosphere span { background-color: var(--decoration-ink); }
+.portfolio[data-theme="christmas"] .season-atmosphere span:nth-child(4n) { background-color: var(--season-accent); }
+
+.color-mode-button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background-color: var(--mode-control-bg);
+  color: var(--ink);
+  cursor: pointer;
+  font: 20px/1 system-ui, sans-serif;
+}
+.color-mode-button:hover,
+.color-mode-button[aria-pressed="true"] { border-color: var(--navigation-accent); }
+.color-mode-button:active { background-color: var(--nav-hover); }
+
+html[data-switching-color-mode] .portfolio :is(.portfolio-masthead, .portfolio-nav a, .button, .chapter-links a, .showcase-card, .showcase-case summary) {
+  transition: none;
+}
+
+@media (max-width: 650px) {
+  .portfolio-utilities { gap: 8px; }
+}

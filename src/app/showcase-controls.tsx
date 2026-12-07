@@ -7,7 +7,6 @@ import { portfolioTools } from '@/lib/portfolio-tools';
 
 export function ToolsShowcase({ locale }: { locale: Locale }) {
   const en = locale === 'en';
-  const [paused, setPaused] = useState(false);
   const icons = () => portfolioTools.map(({ id, name, color }) => <li key={id}>
     <span className="tool-icon" style={{ backgroundColor: color }}>
       <Image src={`/tools/${id}.svg`} alt="" width={30} height={30} loading="eager" unoptimized />
@@ -15,17 +14,12 @@ export function ToolsShowcase({ locale }: { locale: Locale }) {
     <span>{name}</span>
   </li>);
 
-  return <section className="tools-showcase" data-paused={paused} aria-labelledby="tools-heading">
-    <div className="tools-heading-row">
-      <h2 id="tools-heading">{en ? 'Tools I use' : 'Ferramentas que uso'}</h2>
-      <button className="tools-motion" type="button" aria-controls="tools-showcase-list" onClick={() => setPaused(!paused)}>
-        {en ? (paused ? 'Resume motion' : 'Pause motion') : (paused ? 'Retomar movimento' : 'Pausar movimento')}
-      </button>
-    </div>
-    <div className="tools-window">
+  return <section className="tools-showcase section" aria-labelledby="tools-heading">
+    <div className="section-head"><h2 id="tools-heading">{en ? 'Tools I use' : 'Ferramentas que uso'}</h2></div>
+    <div className="tools-window" role="group" tabIndex={0} aria-label={en ? 'Tool list' : 'Lista de ferramentas'}>
       <div className="tools-track">
         <ul id="tools-showcase-list">{icons()}</ul>
-        <ul className="tools-repeat" aria-hidden="true">{icons()}</ul>
+        <ul className="tools-repeat" aria-hidden="true" inert>{icons()}</ul>
       </div>
     </div>
   </section>;

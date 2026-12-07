@@ -9,18 +9,25 @@ export function PortfolioNavigation({ brand, label, destinations, children }: {
 }) {
   const header = useRef<HTMLElement>(null);
   const [active, setActive] = useState(destinations[0].id);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     let frame = 0;
-    const sections = destinations.map(({ id }) => document.getElementById(id));
+    const sections = destinations.map(({ id }) => ({ id, element: document.getElementById(id) }));
     function update() {
       frame = 0;
+      setScrolled(window.scrollY > 8);
       const edge = (header.current?.getBoundingClientRect().height ?? 0) + 105;
-      let index = 0;
-      sections.forEach((section, i) => {
-        if (section && section.getBoundingClientRect().top <= edge) index = i;
-      });
-      setActive(destinations[index].id);
+      let closest = -Infinity;
+      let current = destinations[0].id;
+      for (const { id, element } of sections) {
+        const top = element?.getBoundingClientRect().top ?? Infinity;
+        if (top <= edge && top >= closest) {
+          closest = top;
+          current = id;
+        }
+      }
+      setActive(current);
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -37,7 +44,7 @@ export function PortfolioNavigation({ brand, label, destinations, children }: {
     };
   }, [destinations]);
 
-  return <header className="portfolio-masthead" ref={header}>
+  return <header className="portfolio-masthead" data-scrolled={scrolled} ref={header}>
     <div className="header wrap">
       <a className="brand" href="#inicio" aria-label={brand}>FR<span>.</span></a>
       <nav className="portfolio-nav" aria-label={label}>

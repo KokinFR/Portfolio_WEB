@@ -59,7 +59,7 @@ export function ProjectShowcase({ project, locale, index }: { project: Project; 
       <p lang={en && !project.summary_en ? 'pt-BR' : undefined}>{summary}</p>
       {hasDetails && <details className="showcase-case">
         <summary aria-label={en ? `View case: ${title}` : `Ver case: ${title}`}>
-          <span>{en ? 'View case' : 'Ver case'}</span><span aria-hidden="true">↗</span>
+          {en ? 'View case' : 'Ver case'}
         </summary>
         <div className="case-details">
           {sections.length > 0 && <dl>{sections.map(([label, value]) => <div key={label}>
@@ -70,8 +70,8 @@ export function ProjectShowcase({ project, locale, index }: { project: Project; 
             <ul className="technology-tags">{tech.map((item) => <li key={item}>{item}</li>)}</ul>
           </div>}
           {(repo || demo) && <div className="case-links">
-            {repo && <a href={repo}>{copy.github} ↗</a>}
-            {demo && <a href={demo}>{copy.demo} ↗</a>}
+            {repo && <a className="button soft" href={repo}>{copy.github}</a>}
+            {demo && <a className="button soft" href={demo}>{copy.demo}</a>}
           </div>}
         </div>
       </details>}

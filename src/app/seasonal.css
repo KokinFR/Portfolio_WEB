@@ -2,6 +2,8 @@
   --masthead-height: 68px;
   --navigation-accent: #b8ceff;
   --navigation-ink: #0d1725;
+  --hero-panel: #141e2b;
+  --masthead-surface: #0d121a;
   position: relative;
   isolation: isolate;
 }
@@ -10,8 +12,15 @@
   position: sticky;
   z-index: 4;
   top: 0;
-  background: #0d121af7;
+  background: var(--masthead-surface);
   border-bottom: 1px solid var(--line);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .portfolio-masthead[data-scrolled="true"] {
+    background: color-mix(in srgb, var(--masthead-surface) 87%, transparent);
+    backdrop-filter: blur(13px) saturate(120%);
+  }
 }
 
 .portfolio .header { height: var(--masthead-height); border-bottom: 0; }
@@ -20,7 +29,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 35px;
+  min-height: 37px;
   padding: 3px clamp(8px, 1.5vw, 18px);
   border-radius: 999px;
   white-space: nowrap;
@@ -68,24 +77,16 @@
 .portfolio:not([data-theme="default"]) {
   --navigation-accent: var(--season-accent);
   --line: var(--season-border);
+  --hero-panel: var(--season-deep);
+  --masthead-surface: var(--season-deep);
   background:
     radial-gradient(ellipse 82% 640px at 78% 225px, var(--season-sky), transparent 85%),
     radial-gradient(ellipse 55% 580px at 0% 250px, var(--season-horizon), transparent 83%),
     var(--bg);
 }
-.portfolio:not([data-theme="default"]) .portfolio-masthead { background: color-mix(in srgb, var(--season-deep) 96%, transparent); }
 .portfolio:not([data-theme="default"]) :is(.eyebrow, .brand span, h1 span, h2 em, .presenter-status) { color: var(--season-accent); }
 .portfolio:not([data-theme="default"]) .dot { background: var(--season-third); }
-.portfolio:not([data-theme="default"]) .primary { background: var(--season-accent); color: #171b1c; }
-.portfolio:not([data-theme="default"]) :is(.chapter-links a, .empty) { background: var(--season-deep); }
-.portfolio:not([data-theme="default"]) .hero-note {
-  background: radial-gradient(ellipse at 80% 36%, var(--season-glow), var(--season-deep) 72%);
-  min-height: 335px;
-}
-.portfolio:not([data-theme="default"]) .hero-note :is(.eyebrow, .mark, h2, p, .note-foot) { position: relative; z-index: 1; }
-.portfolio:not([data-theme="default"]) .hero-note :is(h2, p) { max-width: 60%; }
-.portfolio:not([data-theme="default"]) .hero-note .note-foot { border-color: var(--season-border); }
-.portfolio:not([data-theme="default"]) .hero-note .mark { font-size: 36px; }
+.portfolio:not([data-theme="default"]) .empty { background: var(--season-deep); }
 .portfolio:not([data-theme="default"]) .season-greeting {
   color: var(--season-accent);
   background: linear-gradient(90deg, var(--season-surface), transparent);
@@ -153,7 +154,7 @@
 
 .season-hero-art {
   position: absolute; inset: 0 0 0 auto; width: 55%; max-width: 320px;
-  pointer-events: none; overflow: hidden; display: grid; place-items: center;
+  pointer-events: none; overflow: hidden; display: grid; place-items: center; opacity: .72;
 }
 .season-hero-symbol { width: min(80%, 215px); aspect-ratio: 1; position: relative; }
 .season-hero-star, .season-hero-spark { position: absolute; color: var(--season-accent); line-height: 1; }
@@ -205,7 +206,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html:not(.effects-off) .portfolio .hero-presentation { animation: settle-in .56s ease-out both; }
-  html:not(.effects-off) .portfolio .hero-note { animation: settle-in .68s ease-out both; }
+  html:not(.effects-off) .portfolio-masthead { transition: background-color .2s ease, backdrop-filter .2s ease; }
   html:not(.effects-off) .portfolio :is(.portfolio-nav a, .showcase-card, .chapter-links a) {
     transition: background-color .18s, color .18s, border-color .18s, transform .18s;
   }
@@ -228,22 +229,21 @@
 .effects-off .season-atmosphere, .portfolio[data-season-effects="off"] .season-atmosphere { display: none; }
 
 @media (max-width: 650px) {
-  .portfolio { --masthead-height: 98px; }
+  .portfolio { --masthead-height: 107px; }
   .portfolio .header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: 39px 40px;
+    grid-template-rows: 43px 43px;
     gap: 0 10px;
     align-content: center;
   }
   .portfolio-utilities { grid-column: 2; grid-row: 1; }
   .portfolio-github { display: none; }
   .portfolio .header .portfolio-nav { grid-column: 1 / -1; justify-content: space-around; gap: 1px; }
-  .portfolio-nav a { min-height: 30px; padding-inline: 7px; }
+  .portfolio-nav a { min-height: 35px; padding-inline: 7px; }
   .preview-strip .wrap { flex-wrap: wrap; gap: 5px 12px; }
   .season-trim-track { grid-template-columns: repeat(9, 1fr); height: 25px; }
   .season-trim-track span:nth-child(n+10), .season-atmosphere span:nth-child(n+13) { display: none; }
-  .portfolio:not([data-theme="default"]) .hero-note { min-height: 245px; }
   .season-hero-art { width: 54%; }
   .season-hero-star { top: 17%; }
 }

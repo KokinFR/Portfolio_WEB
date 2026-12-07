@@ -1,6 +1,6 @@
 # Portfólio de Francisco Rafael
 
-O portfólio tem cinco capítulos, versões PT/EN, uma vitrine de ferramentas e temporadas configuráveis. O painel mantém o cadastro de projetos, capas e revisão antes da publicação. A sincronização automática com o GitHub permanece pendente.
+O portfólio tem seis capítulos, versões PT/EN, temas claro e escuro, uma vitrine de ferramentas e temporadas configuráveis. O painel mantém o cadastro de projetos, capas e revisão antes da publicação. A sincronização automática com o GitHub permanece pendente.
 
 ## Execução local
 
@@ -29,3 +29,13 @@ Compare a página inicial em [desktop](docs/capturas-temporadas/desktop.png) e [
 Em `/admin`, use **Editar case** para adicionar problema, objetivo, funcionalidades, situação, tecnologias e links a um projeto. As traduções de título, resumo, categoria e capa são cadastradas em **Versão em inglês**. Quando falta uma tradução, a página mantém o texto original e identifica a descrição em português.
 
 A narração está temporariamente desativada. O componente da Web Speech API permanece no código para uma futura reativação. Os ícones das ferramentas são servidos localmente e vêm do projeto [Simple Icons](https://simpleicons.org/).
+
+## Interesses, estudos e agenda
+
+Edite `biography` em [src/lib/portfolio-copy.ts](src/lib/portfolio-copy.ts) para atualizar **Quem sou**. Os cards de **Além do código** ficam em `interests` no [src/lib/portfolio-journey.ts](src/lib/portfolio-journey.ts), com textos em `content.pt` e `content.en` e ícones em `public/interests/`. As marcas de Valorant, Rockstar Games e Counter-Strike vêm do [Simple Icons (CC0)](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md).
+
+No mesmo arquivo da jornada, use `currentStudies` para estudos em andamento, `plannedStudies` para planos e `upcomingEvents` para eventos confirmados. Para cada evento, use uma data no formato `YYYY-MM-DD`, nome, local ou modalidade e, se houver, o link oficial em `officialUrl`.
+
+## Foto de apresentação
+
+O quadro da abertura mostra as iniciais FR enquanto `portraitSrc` estiver em `null`. Para exibir um retrato, salve a foto em `public/perfil.webp` e defina `portraitSrc` como `'/perfil.webp'` em [src/app/portfolio.tsx](src/app/portfolio.tsx). O quadro exibe a foto em formato quadrado.
